@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Funngro | Earn, Learn & Grow</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #060b13;
+            color: white;
+            scroll-behavior: smooth;
+        }
+
+        .funngro-green { color: #1ed760; }
+        .bg-funngro-green { background-color: #1ed760; }
+        .border-funngro-green { border-color: #1ed760; }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(30, 215, 96, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #1ed760;
+        }
+
+        .btn-primary {
+            background-color: #1ed760;
+            color: #060b13;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: #1aff6e;
+            transform: scale(1.02);
+            box-shadow: 0 0 20px rgba(30, 215, 96, 0.3);
+        }
+
+        .feature-icon {
+            background: linear-gradient(135deg, rgba(30, 215, 96, 0.1) 0%, rgba(30, 215, 96, 0) 100%);
+        }
+
+        /* Animation for page switching */
+        .fade-in {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Banner -->
+    <div class="bg-emerald-600/20 text-emerald-400 py-2 text-center text-xs md:text-sm font-medium border-b border-emerald-900/30">
+        As seen on Shark Tank India — a trusted platform for 50+ lakh youth to LEARN, EARN, and GROW.
+    </div>
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-[#060b13]/80 backdrop-blur-lg border-b border-white/5 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-2 cursor-pointer" onclick="showPage('teen')">
+                <div class="w-8 h-8 bg-funngro-green rounded-lg flex items-center justify-center">
+                    <i data-lucide="trending-up" class="text-black w-5 h-5"></i>
+                </div>
+                <span class="text-xl font-extrabold tracking-tighter">Funngro</span>
+            </div>
+            
+            <div class="hidden md:flex items-center gap-8 text-sm font-semibold uppercase tracking-wider">
+                <button onclick="showPage('teen')" id="nav-teen" class="nav-link active hover:text-funngro-green">Teen</button>
+                <button onclick="showPage('company')" id="nav-company" class="nav-link hover:text-funngro-green">Company</button>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <button class="hidden sm:block text-sm font-bold border border-white/20 px-4 py-2 rounded-full hover:bg-white/5 transition">Login</button>
+                <button class="btn-primary text-sm font-bold px-6 py-2 rounded-full flex items-center gap-2">
+                    Earn Now <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CONTENT AREA -->
+    <main id="main-content">
+        <!-- Default Teen Page loaded here via JS -->
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#03070d] py-16 px-6 border-t border-white/5">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12">
+            <div class="col-span-1 md:col-span-2">
+                <div class="flex items-center gap-2 mb-6">
+                    <div class="w-8 h-8 bg-funngro-green rounded-lg flex items-center justify-center">
+                        <i data-lucide="trending-up" class="text-black w-5 h-5"></i>
+                    </div>
+                    <span class="text-xl font-extrabold tracking-tighter">Funngro</span>
+                </div>
+                <p class="text-gray-400 max-w-sm mb-8">Empowering the next generation of smart talent. "It's Fun to Grow" - Built by educators, parents, and industry experts.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 rounded-full glass-card flex items-center justify-center hover:text-funngro-green"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full glass-card flex items-center justify-center hover:text-funngro-green"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full glass-card flex items-center justify-center hover:text-funngro-green"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4 class="font-bold mb-6 uppercase text-xs tracking-widest text-gray-500">Links</h4>
+                <ul class="space-y-4 text-gray-400 text-sm">
+                    <li><button onclick="showPage('teen')" class="hover:text-white transition">For Teens</button></li>
+                    <li><button onclick="showPage('company')" class="hover:text-white transition">For Companies</button></li>
+                    <li><a href="#" class="hover:text-white transition">About Us</a></li>
+                    <li><a href="#" class="hover:text-white transition">Blogs</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold mb-6 uppercase text-xs tracking-widest text-gray-500">Legal</h4>
+                <ul class="space-y-4 text-gray-400 text-sm">
+                    <li><a href="#" class="hover:text-white transition">Privacy Policy</a></li>
+                    <li><a href="#" class="hover:text-white transition">Terms & Conditions</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto mt-16 pt-8 border-t border-white/5 text-center text-gray-500 text-xs">
+            © 2026 FUNNGRO - Wishbanc Technologies Private Limited. All Copyrights Reserved.
+        </div>
+    </footer>
+
+    <script>
+        const pages = {
+            teen: `
+                <section class="fade-in">
+                    <!-- Hero -->
+                    <div class="max-w-7xl mx-auto px-6 pt-16 md:pt-24 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                        <div>
+                            <h1 class="text-6xl md:text-8xl font-black mb-8 leading-tight tracking-tighter">
+                                TEEN<span class="funngro-green">LANCERS</span>
+                            </h1>
+                            <p class="text-xl md:text-2xl text-gray-300 font-light leading-relaxed mb-6">
+                                Real companies, real projects, <br class="hidden md:block">real earnings and <span class="funngro-green font-semibold">real money.</span>
+                            </p>
+                            <p class="text-gray-500 text-lg mb-10">Smart opportunities for the smart generation.</p>
+                            
+                            <div class="flex flex-wrap gap-4 mb-12">
+                                <a href="#" class="bg-black border border-white/10 px-6 py-3 rounded-xl flex items-center gap-3 hover:bg-white/5 transition">
+                                    <i data-lucide="play" class="w-6 h-6 fill-current"></i>
+                                    <div class="text-left">
+                                        <div class="text-[10px] uppercase text-gray-500">Get it on</div>
+                                        <div class="text-sm font-bold">Google Play</div>
+                                    </div>
+                                </a>
+                                <a href="#" class="bg-black border border-white/10 px-6 py-3 rounded-xl flex items-center gap-3 hover:bg-white/5 transition">
+                                    <i data-lucide="apple" class="w-6 h-6 fill-current"></i>
+                                    <div class="text-left">
+                                        <div class="text-[10px] uppercase text-gray-500">Download on</div>
+                                        <div class="text-sm font-bold">App Store</div>
+                                    </div>
+                                </a>
+                            </div>
+
+                            <div class="grid grid-cols-3 gap-8 pt-8 border-t border-white/5">
+                                <div><div class="text-2xl font-bold">50L+</div><div class="text-xs text-gray-500 uppercase">Teens</div></div>
+                                <div><div class="text-2xl font-bold">4000+</div><div class="text-xs text-gray-500 uppercase">Companies</div></div>
+                                <div><div class="text-2xl font-bold">12+</div><div class="text-xs text-gray-500 uppercase">Categories</div></div>
+                            </div>
+                        </div>
+
+                        <div class="relative flex justify-center lg:justify-end">
+                            <div class="absolute inset-0 bg-funngro-green/10 blur-[120px] rounded-full"></div>
+                            <img src="https://www.funngro.com/images/home_banner.png" alt="Funngro App Mockup" class="relative w-full max-w-[450px] drop-shadow-2xl hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/400x600/060b13/white?text=Funngro+App'">
+                        </div>
+                    </div>
+
+                    <!-- Categories -->
+                    <div class="max-w-7xl mx-auto px-6 py-24">
+                        <div class="text-center mb-16">
+                            <h2 class="text-3xl font-bold mb-4">Work in your <span class="funngro-green">Teenage</span></h2>
+                            <p class="text-gray-400">Choose from 12 specialized categories and build your portfolio.</p>
+                        </div>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                            ${['Social Media', 'Video Creation', 'Content Writing', 'Graphic Design', 'Web Design', 'Data Entry', 'Research', 'App Testing'].map(cat => `
+                                <div class="glass-card p-6 rounded-2xl text-center">
+                                    <div class="w-12 h-12 bg-funngro-green/10 rounded-xl flex items-center justify-center mx-auto mb-4">
+                                        <i data-lucide="briefcase" class="funngro-green w-6 h-6"></i>
+                                    </div>
+                                    <h3 class="font-bold text-sm uppercase tracking-wider">${cat}</h3>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </section>
+            `,
+            company: `
+                <section class="fade-in">
+                    <!-- Hero -->
+                    <div class="max-w-7xl mx-auto px-6 pt-16 md:pt-24 text-center">
+                        <div class="inline-block px-4 py-1 rounded-full bg-funngro-green/10 text-funngro-green text-xs font-bold uppercase tracking-widest mb-6 border border-funngro-green/20">
+                            Smart Talent for Smart Companies
+                        </div>
+                        <h1 class="text-5xl md:text-7xl font-black mb-8 tracking-tighter max-w-4xl mx-auto">
+                            Hire the World's <span class="funngro-green">Smartest Talent.</span>
+                        </h1>
+                        <p class="text-xl text-gray-400 max-w-2xl mx-auto mb-12">
+                            Cost-effective, innovative ideas, and timely delivery from the next generation of digital natives.
+                        </p>
+                        <div class="flex justify-center gap-6 mb-20">
+                            <button class="btn-primary px-10 py-4 rounded-full font-bold text-lg">Post a Project</button>
+                            <button class="glass-card px-10 py-4 rounded-full font-bold text-lg border border-white/10 hover:border-white/20">Contact Us</button>
+                        </div>
+                        
+                        <!-- Value Props -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-left">
+                            <div class="glass-card p-10 rounded-[2rem]">
+                                <div class="w-14 h-14 bg-indigo-500/10 rounded-2xl flex items-center justify-center mb-8">
+                                    <i data-lucide="zap" class="text-indigo-400 w-8 h-8"></i>
+                                </div>
+                                <h3 class="text-2xl font-bold mb-4">Innovation</h3>
+                                <p class="text-gray-400 leading-relaxed">Fresh perspectives from Gen-Z who live and breathe digital trends. No more outdated ideas.</p>
+                            </div>
+                            <div class="glass-card p-10 rounded-[2rem]">
+                                <div class="w-14 h-14 bg-funngro-green/10 rounded-2xl flex items-center justify-center mb-8">
+                                    <i data-lucide="trending-down" class="text-funngro-green w-8 h-8"></i>
+                                </div>
+                                <h3 class="text-2xl font-bold mb-4">Cost Effective</h3>
+                                <p class="text-gray-400 leading-relaxed">Save up to 50% on project costs compared to traditional agencies while maintaining quality.</p>
+                            </div>
+                            <div class="glass-card p-10 rounded-[2rem]">
+                                <div class="w-14 h-14 bg-pink-500/10 rounded-2xl flex items-center justify-center mb-8">
+                                    <i data-lucide="shield-check" class="text-pink-400 w-8 h-8"></i>
+                                </div>
+                                <h3 class="text-2xl font-bold mb-4">Curated Talent</h3>
+                                <p class="text-gray-400 leading-relaxed">We filter thousands of profiles to bring you the top 1% of teenage talent ready to deliver.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Company CTA -->
+                    <div class="max-w-7xl mx-auto px-6 py-32">
+                        <div class="bg-gradient-to-r from-emerald-900/40 to-black p-12 md:p-20 rounded-[3rem] border border-funngro-green/20 relative overflow-hidden">
+                            <div class="absolute top-0 right-0 w-64 h-64 bg-funngro-green/10 blur-[100px]"></div>
+                            <div class="relative z-10 max-w-2xl">
+                                <h2 class="text-4xl md:text-5xl font-black mb-8 leading-tight">Scale your business <br> with <span class="funngro-green">Teen Energy.</span></h2>
+                                <p class="text-gray-300 text-lg mb-10">From logo design to social media management, get high-quality work delivered faster than ever.</p>
+                                <button class="btn-primary px-10 py-4 rounded-full font-bold">Register Company Today</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            `
+        };
+
+        function showPage(pageId) {
+            const content = document.getElementById('main-content');
+            content.innerHTML = pages[pageId];
+            
+            // Re-initialize Lucide icons
+            lucide.createIcons();
+
+            // Update nav styles
+            document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active', 'funngro-green'));
+            const activeNav = document.getElementById('nav-' + pageId);
+            if (activeNav) {
+                activeNav.classList.add('active', 'funngro-green');
+            }
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Initial Load
+        window.onload = () => {
+            showPage('teen');
+        };
+    </script>
+</body>
+</html>
